@@ -91,3 +91,7 @@ For browser integration tests install Chromium if needed (`npx playwright instal
 The demo uses local JSON records and loopback-only HTTP access. Employee ID verification is a fixture check; production requires authenticated identity, scoped ServiceNow API operations, durable audit records, trustworthy evidence validation, and reviewed data retention. Live microphone and camera frames are sent to Google Gemini while enabled. Accepted photos and session records remain in memory until the session ends or expires. Production deployment requires authorization and monitoring.
 
 The voice-first interaction pattern was inspired by the [Insurance Claim Live Agent Team](https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/voice_ai_agents/insurance_claim_live_agent_team).
+
+## License
+
+Licensed under the [MIT License](LICENSE).
