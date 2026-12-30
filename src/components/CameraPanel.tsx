@@ -138,7 +138,7 @@ export function CameraPanel({ target, live, onFrame, onCameraState }: Props) {
     <div className="camera-toolbar">
       {devices.length > 1 && <label className="camera-select"><SwitchCamera size={16} /><span className="sr-only">Select camera</span><select value={deviceId} onChange={(event) => void start(event.target.value)}>{devices.map((device, index) => <option key={device.deviceId} value={device.deviceId}>{device.label || `Camera ${index + 1}`}</option>)}</select></label>}
       <button type="button" className="button subtle" onClick={active || starting ? stop : () => void start(deviceId || undefined)}>{active || starting ? <CameraOff size={16} /> : <Camera size={16} />}{active || starting ? 'Stop camera' : 'Enable camera'}</button>
-      {live ? <div className="auto-capture-status" role="status"><ScanLine size={16} />{active ? 'Gemini Live camera stream' : 'Camera preview'}</div> : <button type="button" className="button dark" disabled={!active || !target || checking} onClick={manualCapture}><ScanLine size={16} />{target ? `Ready for ${targetLabel}${target === 'powered_on' ? '' : ' photo'}` : 'No photo requested'}</button>}
+      {live ? <div className="auto-capture-status" role="status"><ScanLine size={16} />{active ? 'Live camera stream' : 'Camera preview'}</div> : <button type="button" className="button dark" disabled={!active || !target || checking} onClick={manualCapture}><ScanLine size={16} />{target ? `Ready for ${targetLabel}${target === 'powered_on' ? '' : ' photo'}` : 'No photo requested'}</button>}
     </div>
     {error && <p className="inline-error" role="alert">{error}</p>}
   </div>;
