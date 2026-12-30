@@ -1,0 +1,32 @@
+{
+  "name": "multimodal-it-agent-toolcalling",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k \"npm:dev:api\" \"npm:dev:client\"",
+    "dev:api": "node --env-file-if-exists=.env.local server/index.mjs",
+    "dev:client": "vite --host 127.0.0.1 --port 5174 --strictPort",
+    "build": "tsc -b && vite build",
+    "test:smoke": "node scripts/smoke.mjs",
+    "test:gemini-contract": "node scripts/gemini-contract-smoke.mjs",
+    "test:gemini-setup": "node scripts/gemini-setup-smoke.mjs",
+    "preview": "vite preview --host 127.0.0.1",
+    "test:tools": "node --test scripts/tools.test.mjs"
+  },
+  "dependencies": {
+    "@google/genai": "^2.24.0",
+    "concurrently": "^10.0.5",
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.7.3",
+    "vite": "^6.0.5"
+  }
+}

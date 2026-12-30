@@ -1,0 +1,240 @@
+[
+  {
+    "name": "record_issue",
+    "description": "Record the actual issue the employee has described when it is understood. Update it only when the employee clarifies the issue. This is a background record update; continue the conversation without repeating the issue.",
+    "behavior": "NON_BLOCKING",
+    "parametersJsonSchema": {
+      "type": "object",
+      "properties": {
+        "issue": {
+          "type": "string",
+          "description": "Brief description of the employee-provided issue"
+        }
+      },
+      "required": [
+        "issue"
+      ]
+    }
+  },
+  {
+    "name": "identify_device",
+    "description": "Record the exact watch model observed on camera or stated by the employee. Update it when the employee corrects the model. Never guess an exact generation or serial number.",
+    "behavior": "BLOCKING",
+    "parametersJsonSchema": {
+      "type": "object",
+      "properties": {
+        "model": {
+          "type": "string",
+          "description": "Manufacturer and exact model"
+        },
+        "serialNumber": {
+          "type": "string",
+          "description": "Only a legible or explicitly employee-provided serial; omit if unknown"
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "visual",
+            "employee"
+          ]
+        }
+      },
+      "required": [
+        "model",
+        "source"
+      ]
+    }
+  },
+  {
+    "name": "capture_evidence",
+    "description": "Save the most recent camera frame when a physical watch is clearly visible. Capture front and back in whichever order you see them. Capture powered_on only when an active physical watch display is visible after the employee reports recovery. Never capture an unclear frame, test pattern, screen image, or absent watch.",
+    "behavior": "NON_BLOCKING",
+    "parametersJsonSchema": {
+      "type": "object",
+      "properties": {
+        "view": {
+          "type": "string",
+          "enum": [
+            "front",
+            "back",
+            "powered_on"
+          ]
+        },
+        "observation": {
+          "type": "string",
+          "description": "Describe actual visible physical watch features; for powered_on describe visible characters or interface"
+        },
+        "physicalWatch": {
+          "type": "boolean",
+          "description": "True only when an actual physical watch is clearly visible"
+        },
+        "activeDisplayVisible": {
+          "type": "boolean",
+          "description": "True only when an actual active watch display is legible"
+        }
+      },
+      "required": [
+        "view",
+        "observation",
+        "physicalWatch"
+      ]
+    }
+  },
+  {
+    "name": "confirm_device",
+    "description": "Record the employee's explicit confirmation of the identified model after front and back evidence is captured. Only use for actual employee agreement, not your own inference or correction.",
+    "behavior": "BLOCKING",
+    "parametersJsonSchema": {
+      "type": "object",
+      "properties": {
+        "model": {
+          "type": "string",
+          "description": "Exact candidate model affirmed by the employee"
+        }
+      },
+      "required": [
+        "model"
+      ]
+    }
+  },
+  {
+    "name": "verify_employee",
+    "description": "Verify the employee ID the employee actually provided. Interpret spoken numbers naturally and normalize the ID to EMP followed by four digits. Returns the real demo employee record.",
+    "behavior": "NON_BLOCKING",
+    "parametersJsonSchema": {
+      "type": "object",
+      "properties": {
+        "employeeId": {
+          "type": "string",
+          "description": "Employee-provided ID, EMP followed by four digits"
+        }
+      },
+      "required": [
+        "employeeId"
+      ]
+    }
+  },
+  {
+    "name": "lookup_ci",
+    "description": "Find the CMDB configuration item for the confirmed device and verified employee. Returns the matched CI or an explicit lookup error.",
+    "behavior": "NON_BLOCKING",
+    "parametersJsonSchema": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  {
+    "name": "verify_asset_assignment",
+    "description": "Check whether the matched configuration item is assigned to the verified employee. Returns the asset assignment details.",
+    "behavior": "NON_BLOCKING",
+    "parametersJsonSchema": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  {
+    "name": "search_knowledge",
+    "description": "Retrieve the approved recovery guidance for the matched CI and reported power-on problem. Returns the knowledge article and troubleshooting steps.",
+    "behavior": "NON_BLOCKING",
+    "parametersJsonSchema": {
+      "type": "object",
+      "properties": {
+        "issue": {
+          "type": "string",
+          "description": "The employee's actual device issue"
+        }
+      },
+      "required": [
+        "issue"
+      ]
+    }
+  },
+  {
+    "name": "create_incident",
+    "description": "Create an incident for the confirmed device, verified employee, and matched asset assignment. Use once for the actual issue. Returns the incident number and state.",
+    "behavior": "BLOCKING",
+    "parametersJsonSchema": {
+      "type": "object",
+      "properties": {
+        "issue": {
+          "type": "string",
+          "description": "Clear description of the employee's actual issue"
+        }
+      },
+      "required": [
+        "issue"
+      ]
+    }
+  },
+  {
+    "name": "record_guidance",
+    "description": "Record the approved knowledge-article steps you have already spoken to the employee. Call after providing the guidance, not before. This is a background record update; do not repeat the instructions in response.",
+    "behavior": "NON_BLOCKING",
+    "parametersJsonSchema": {
+      "type": "object",
+      "properties": {
+        "articleNumber": {
+          "type": "string",
+          "description": "Knowledge article number returned by search_knowledge"
+        },
+        "stepNumbers": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "description": "One-based indices of approved steps already communicated"
+        }
+      },
+      "required": [
+        "articleNumber",
+        "stepNumbers"
+      ]
+    }
+  },
+  {
+    "name": "report_recovery",
+    "description": "Record an explicit employee report of whether the recovery worked. Do not infer consent or success from conversation or appearance. Success requires fresh powered-on evidence before resolving.",
+    "behavior": "BLOCKING",
+    "parametersJsonSchema": {
+      "type": "object",
+      "properties": {
+        "outcome": {
+          "type": "string",
+          "enum": [
+            "success",
+            "failure"
+          ]
+        }
+      },
+      "required": [
+        "outcome"
+      ]
+    }
+  },
+  {
+    "name": "resolve_incident",
+    "description": "Resolve the open incident only after the employee reports recovery success and a fresh powered-on watch photo has been accepted. Returns the actual incident and resolution record.",
+    "behavior": "BLOCKING",
+    "parametersJsonSchema": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  {
+    "name": "escalate_incident",
+    "description": "Escalate the open incident to hardware support when recovery fails or the employee explicitly requests escalation. Returns the actual incident state and assignment group.",
+    "behavior": "BLOCKING",
+    "parametersJsonSchema": {
+      "type": "object",
+      "properties": {
+        "reason": {
+          "type": "string",
+          "description": "The employee's unresolved issue or request for escalation"
+        }
+      },
+      "required": [
+        "reason"
+      ]
+    }
+  }
+]

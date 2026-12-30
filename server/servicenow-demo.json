@@ -1,0 +1,12 @@
+{
+  "employee": { "id": "EMP1001", "name": "Demo Employee" },
+  "asset": { "assetId": "AST0012847", "model": "COROS PACE 4", "serialNumber": "CP4-84X2917", "assignedUser": "Demo Employee", "status": "In Use", "warrantyStatus": "Active" },
+  "ci": { "sysId": "a9bf30c8e7124c84a5a3db1b2087f31c", "name": "COROS PACE 4 - Corporate Fitness Watch", "className": "Wearable device", "operationalStatus": "Operational" },
+  "knowledge": { "number": "KB0018472", "title": "COROS PACE Series - Device Will Not Power On", "confidence": 0.94, "summary": "Approved power recovery procedure for corporate COROS PACE devices." },
+  "steps": [
+    "Press and hold the two buttons on the right hand side for 5–10 seconds, then release it and check the display.",
+    "If the display remains off, connect the watch to a known-good charging cable and leave it connected for 10 minutes."
+  ],
+  "incident": { "number": "INC0015824", "state": "In Progress" },
+  "resolution": { "code": "Solved Remotely", "notes": "The employee reported success and the powered-on watch display was visually confirmed." }
+}
