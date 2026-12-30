@@ -1,8 +1,8 @@
 [
   {
     "name": "record_issue",
-    "description": "Record the actual issue the employee has described when it is understood. Update it only when the employee clarifies the issue. This is a background record update; continue the conversation without repeating the issue.",
-    "behavior": "NON_BLOCKING",
+    "description": "Record the actual issue the employee has described when it is understood. Update it only when the employee clarifies the issue. After success, continue to the next appropriate question or request without repeating the issue.",
+    "behavior": "BLOCKING",
     "parametersJsonSchema": {
       "type": "object",
       "properties": {
@@ -48,7 +48,7 @@
   {
     "name": "capture_evidence",
     "description": "Save the most recent camera frame when a physical watch is clearly visible. Capture front and back in whichever order you see them. Capture powered_on only when an active physical watch display is visible after the employee reports recovery. Never capture an unclear frame, test pattern, screen image, or absent watch.",
-    "behavior": "NON_BLOCKING",
+    "behavior": "BLOCKING",
     "parametersJsonSchema": {
       "type": "object",
       "properties": {
@@ -100,7 +100,7 @@
   {
     "name": "verify_employee",
     "description": "Verify the employee ID the employee actually provided. Interpret spoken numbers naturally and normalize the ID to EMP followed by four digits. Returns the real demo employee record.",
-    "behavior": "NON_BLOCKING",
+    "behavior": "BLOCKING",
     "parametersJsonSchema": {
       "type": "object",
       "properties": {
@@ -117,7 +117,7 @@
   {
     "name": "lookup_ci",
     "description": "Find the CMDB configuration item for the confirmed device and verified employee. Returns the matched CI or an explicit lookup error.",
-    "behavior": "NON_BLOCKING",
+    "behavior": "BLOCKING",
     "parametersJsonSchema": {
       "type": "object",
       "properties": {}
@@ -126,7 +126,7 @@
   {
     "name": "verify_asset_assignment",
     "description": "Check whether the matched configuration item is assigned to the verified employee. Returns the asset assignment details.",
-    "behavior": "NON_BLOCKING",
+    "behavior": "BLOCKING",
     "parametersJsonSchema": {
       "type": "object",
       "properties": {}
@@ -135,7 +135,7 @@
   {
     "name": "search_knowledge",
     "description": "Retrieve the approved recovery guidance for the matched CI and reported power-on problem. Returns the knowledge article and troubleshooting steps.",
-    "behavior": "NON_BLOCKING",
+    "behavior": "BLOCKING",
     "parametersJsonSchema": {
       "type": "object",
       "properties": {

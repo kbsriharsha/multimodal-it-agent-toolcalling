@@ -28,7 +28,7 @@ try {
     window.toolResponses = [];
     GeminiLiveService.prototype.connect = async function () {
       window.agent = this;
-      this.backgroundTools = new Set(['capture_evidence', 'verify_employee', 'lookup_ci', 'verify_asset_assignment', 'search_knowledge', 'record_issue', 'record_guidance']);
+      this.backgroundTools = new Set(['record_guidance']);
       this.session = {
         sendRealtimeInput: (input) => { window.liveInputs.push(input); if (input.video) window.liveFrames.push({ data: input.video.data, at: Date.now() }); },
         sendToolResponse: (response) => window.toolResponses.push(...response.functionResponses),
@@ -79,15 +79,16 @@ try {
   const verifying = await launch('verify_employee', { employeeId: 'EMP1001' });
   await trace.getByText('Calling backend…', { exact: false }).waitFor();
   const verified = await outcome(verifying.id);
-  assert.equal(verified.scheduling, 'WHEN_IDLE');
+  assert.equal(verified.scheduling, undefined);
   assert.equal(verified.response.result.ok, true);
   await progress(1);
   assert.deepEqual(toolRequests, ['verify_employee']);
   const issue = await tool('record_issue', { issue: 'Watch does not turn on' });
-  assert.equal(issue.response.scheduling, 'SILENT');
+  assert.equal(issue.response.scheduling, undefined);
   await progress(2);
   // Back first is permitted; the agent, not a state machine, chooses the visible side.
   const back = await tool('capture_evidence', evidence('back'));
+  assert.equal(back.response.scheduling, undefined);
   await page.getByRole('img', { name: 'Captured back' }).waitFor();
   assert.equal(await page.getByRole('img', { name: 'Captured back' }).getAttribute('src'), `data:image/jpeg;base64,${back.before}`);
   await tool('identify_device', { model: 'COROS PACE 3', source: 'visual' });

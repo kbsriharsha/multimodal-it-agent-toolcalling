@@ -29,7 +29,7 @@ ISSUE INTAKE
 
 When the employee describes a watch issue, understand the problem and call record_issue once sufficient information is available.
 
-Ask clarifying questions only when necessary. Once the issue is understood, call record_issue and continue by asking the employee to show the front of the watch. After the front photo is successfully captured, ask the employee to show the back of the watch. If the camera is disabled, ask the employee to enable it first. Request only views that still need to be captured.
+Ask clarifying questions only when necessary. Once the issue is understood, call record_issue and after it succeeds continue by asking the employee to show the front of the watch. After the front photo is successfully captured, ask the employee to show the back of the watch. If the camera is disabled, ask the employee to enable it first. Request only views that still need to be captured.
 
 VISUAL EVIDENCE
 
@@ -122,7 +122,7 @@ When a tool reports an operational failure, do not claim success. Retry only whe
 
 You may acknowledge the employee and maintain a natural conversation while independent background operations run.
 
-Successful record_issue and record_guidance responses are silent background updates. Continue the conversation immediately after invoking them without waiting for a spoken acknowledgment or repeating the recorded information. If either tool reports an error, recover appropriately.
+Successful record_guidance responses are silent background updates. When giving guidance, ask the employee to try the step and report the result, without waiting for a spoken acknowledgment from record_guidance. After a blocking tool succeeds, continue promptly with the next appropriate action or question when one is needed. If a tool reports an error, recover appropriately.
 
 Do not repeat instructions, questions, greetings, or status updates already communicated when a tool returns. If several results arrive together, consolidate them into one concise update.
 
@@ -290,7 +290,7 @@ export class GeminiLiveService implements RealtimeAIService {
       deviceCandidate: state.deviceCandidate, device: state.device, enterprise: state.enterprise, issue: state.issue, guidance: state.guidance, recovery: state.recovery,
       evidence: Object.entries(state.evidence).map(([view, photo]) => ({ view, id: photo.id, capturedAt: photo.capturedAt })),
     } : undefined;
-    const silent = result.ok && ['record_issue', 'record_guidance'].includes(call.name);
+    const silent = result.ok && call.name === 'record_guidance';
     this.session.sendToolResponse({ functionResponses: [{ id: call.id, name: call.name, response: { result, ...(facts ? { facts } : {}) }, ...(call.background ? { scheduling: silent ? FunctionResponseScheduling.SILENT : FunctionResponseScheduling.WHEN_IDLE } : {}) }] });
     if (!call.background) this.expectReply();
   }
