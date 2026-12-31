@@ -4,6 +4,8 @@ A voice-first IT support agent that helps an employee troubleshoot a corporate f
 
 The dashboard shows the conversation, captured photos, live tool calls, and resolution progress.
 
+![Completed multimodal support session showing captured watch evidence, ServiceNow tool calls, and nine completed resolution milestones](docs/demo.png)
+
 ## Architecture
 
 ```mermaid
