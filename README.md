@@ -16,8 +16,6 @@ flowchart LR
 
 Gemini decides which tool to call next. The Node.js backend checks prerequisites, validates arguments, and prevents duplicate incidents. The full tool contract is in [`shared/tools.json`](shared/tools.json), and the system prompt is in [`GeminiLiveService.ts`](src/services/realtimeAI/GeminiLiveService.ts).
 
-Companion project: [deterministic workflow version](https://github.com/kbsriharsha/multimodal-it-agent).
-
 ## Run locally
 
 Requires Node.js 22+ and a browser with camera and microphone access.
